@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>Kanji & Vocabulary Flashcards</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      background: #f5f5f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .card-container {
+      background: #ffffff;
+      padding: 24px 28px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+    }
+    .kanji {
+      font-size: 64px;
+      margin-bottom: 8px;
+    }
+    .reading {
+      font-size: 20px;
+      color: #555;
+      margin-bottom: 4px;
+    }
+    .meaning {
+      font-size: 18px;
+      color: #333;
+      margin-bottom: 16px;
+    }
+    .hint {
+      font-size: 14px;
+      color: #888;
+      margin-bottom: 16px;
+    }
+    button {
+      padding: 10px 18px;
+      margin: 4px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .btn-main {
+      background: #2563eb;
+      color: white;
+    }
+    .btn-secondary {
+      background: #e5e7eb;
+      color: #111827;
+    }
+    .stats {
+      margin-top: 12px;
+      font-size: 13px;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <div class="card-container">
+    <div id="side-kanji">
+      <div class="kanji" id="kanji"></div>
+      <div class="hint">クリックして意味を見る / Click to see meaning</div>
+    </div>
+
+    <div id="side-meaning" style="display:none;">
+      <div class="kanji" id="kanji-big"></div>
+      <div class="reading" id="reading"></div>
+      <div class="meaning" id="meaning"></div>
+    </div>
+
+    <div>
+      <button class="btn-main" id="show-answer">উত্তর দেখাও / Show answer</button>
+      <button class="btn-secondary" id="next-card">Next</button>
+    </div>
+
+    <div class="stats">
+      সঠিক: <span id="correct">0</span> |
+      ভুল: <span id="wrong">0</span>
+    </div>
+  </div>
+
+  <script>
+    // এখানে নিজের kanji/vocab যোগ করতে পারো
+    const cards = [
+      { kanji: "日", reading: "にち / ひ", meaning: "day; sun" },
+      { kanji: "月", reading: "げつ / つき", meaning: "month; moon" },
+      { kanji: "人", reading: "ひと / じん", meaning: "person" },
+      { kanji: "山", reading: "やま", meaning: "mountain" },
+      { kanji: "水", reading: "みず", meaning: "water" },
+      { kanji: "学校", reading: "がっこう", meaning: "school" },
+      { kanji: "先生", reading: "せんせい", meaning: "teacher" },
+      { kanji: "食べる", reading: "たべる", meaning: "to eat" },
+      { kanji: "飲む", reading: "のむ", meaning: "to drink" },
+      { kanji: "行く", reading: "いく", meaning: "to go" }
+    ];
+
+    let currentIndex = 0;
+    let correct = 0;
+    let wrong = 0;
+
+    const kanjiEl = document.getElementById("kanji");
+    const kanjiBigEl = document.getElementById("kanji-big");
+    const readingEl = document.getElementById("reading");
+    const meaningEl = document.getElementById("meaning");
+    const sideKanji = document.getElementById("side-kanji");
+    const sideMeaning = document.getElementById("side-meaning");
+    const showAnswerBtn = document.getElementById("show-answer");
+    const nextCardBtn = document.getElementById("next-card");
+    const correctEl = document.getElementById("correct");
+    const wrongEl = document.getElementById("wrong");
+
+    function loadCard() {
+      const card = cards[currentIndex];
+      kanjiEl.textContent = card.kanji;
+      kanjiBigEl.textContent = card.kanji;
+      readingEl.textContent = card.reading;
+      meaningEl.textContent = card.meaning;
+      sideKanji.style.display = "block";
+      sideMeaning.style.display = "none";
+    }
+
+    function nextCard() {
+      currentIndex = (currentIndex + 1) % cards.length;
+      loadCard();
+    }
+
+    showAnswerBtn.addEventListener("click", () => {
+      sideKanji.style.display = "none";
+      sideMeaning.style.display = "block";
+
+      const isCorrect = confirm("ঠিক মনে ছিল? OK = সঠিক, Cancel = ভুল");
+      if (isCorrect) {
+        correct++;
+        correctEl.textContent = correct;
+      } else {
+        wrong++;
+        wrongEl.textContent = wrong;
+      }
+    });
+
+    nextCardBtn.addEventListener("click", nextCard);
+
+    // প্রথম কার্ড লোড
+    loadCard();
+  </script>
+</body>
+</html>
